@@ -1,0 +1,44 @@
+# ============================================================
+# requirements.txt — Research Pipeline Dependencies
+# ============================================================
+# Install with: pip install -r requirements.txt
+#
+# REMOVED from original:
+#   - langchain-openai     (not needed, using Groq directly)
+#   - openai               (not needed)
+#   - langchain-google-genai (caused 404 + compat errors)
+#   - google-generativeai  (removed in favor of Groq)
+#   - tiktoken             (OpenAI tokenizer, not needed)
+#   - orjson               (not needed for this project)
+#   - html5lib             (lxml is sufficient)
+#   - pandas               (not used in pipeline)
+#
+# ADDED:
+#   - groq                 (free LLM API — replaces Gemini + OpenAI)
+# ============================================================
+
+# ── LLM ─────────────────────────────────────────────────────
+groq>=0.9.0                  # Free LLM API (Llama3, Mixtral, Gemma)
+
+# ── Search ──────────────────────────────────────────────────
+tavily-python>=0.3.0         # Web search API (free tier: 1000 searches/month)
+
+# ── Web Scraping ─────────────────────────────────────────────
+beautifulsoup4>=4.12.0       # HTML parsing
+requests>=2.31.0             # HTTP client
+lxml>=5.0.0                  # Fast HTML/XML parser (used by BeautifulSoup)
+
+# ── Environment ──────────────────────────────────────────────
+python-dotenv>=1.0.0         # Loads .env file into os.environ
+
+# ── Async support (optional, for future scaling) ─────────────
+aiohttp>=3.9.0
+
+# ── Robustness ───────────────────────────────────────────────
+tenacity>=8.2.0              # Retry logic decorator (optional, we handle manually)
+
+# ── Type safety ──────────────────────────────────────────────
+pydantic>=2.5.0
+
+# ── Optional: prettier terminal output ───────────────────────
+rich>=13.7.0
